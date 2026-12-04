@@ -1,0 +1,45 @@
+==831374== Memcheck, a memory error detector
+==831374== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==831374== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==831374== Command: ./aliasing_example
+==831374== Parent PID: 826125
+==831374== 
+==831374== Invalid read of size 4
+==831374==    at 0x40012F2: main (aliasing_example.c:42)
+==831374==  Address 0x4a91488 is 8 bytes inside a block of size 20 free'd
+==831374==    at 0x48538BF: free (vg_replace_malloc.c:990)
+==831374==    by 0x40012CE: main (aliasing_example.c:38)
+==831374==  Block was alloc'd at
+==831374==    at 0x4850858: malloc (vg_replace_malloc.c:447)
+==831374==    by 0x40011E4: make_numbers (aliasing_example.c:12)
+==831374==    by 0x4001272: main (aliasing_example.c:30)
+==831374== 
+==831374== Invalid write of size 4
+==831374==    at 0x4001312: main (aliasing_example.c:44)
+==831374==  Address 0x4a9148c is 12 bytes inside a block of size 20 free'd
+==831374==    at 0x48538BF: free (vg_replace_malloc.c:990)
+==831374==    by 0x40012CE: main (aliasing_example.c:38)
+==831374==  Block was alloc'd at
+==831374==    at 0x4850858: malloc (vg_replace_malloc.c:447)
+==831374==    by 0x40011E4: make_numbers (aliasing_example.c:12)
+==831374==    by 0x4001272: main (aliasing_example.c:30)
+==831374== 
+==831374== Invalid read of size 4
+==831374==    at 0x4001320: main (aliasing_example.c:45)
+==831374==  Address 0x4a9148c is 12 bytes inside a block of size 20 free'd
+==831374==    at 0x48538BF: free (vg_replace_malloc.c:990)
+==831374==    by 0x40012CE: main (aliasing_example.c:38)
+==831374==  Block was alloc'd at
+==831374==    at 0x4850858: malloc (vg_replace_malloc.c:447)
+==831374==    by 0x40011E4: make_numbers (aliasing_example.c:12)
+==831374==    by 0x4001272: main (aliasing_example.c:30)
+==831374== 
+==831374== 
+==831374== HEAP SUMMARY:
+==831374==     in use at exit: 0 bytes in 0 blocks
+==831374==   total heap usage: 2 allocs, 2 frees, 1,044 bytes allocated
+==831374== 
+==831374== All heap blocks were freed -- no leaks are possible
+==831374== 
+==831374== For lists of detected and suppressed errors, rerun with: -s
+==831374== ERROR SUMMARY: 3 errors from 3 contexts (suppressed: 0 from 0)

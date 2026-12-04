@@ -1,0 +1,25 @@
+==831396== Memcheck, a memory error detector
+==831396== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==831396== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==831396== Command: ./heap_example
+==831396== Parent PID: 826125
+==831396== 
+==831396== 
+==831396== HEAP SUMMARY:
+==831396==     in use at exit: 6 bytes in 1 blocks
+==831396==   total heap usage: 5 allocs, 4 frees, 1,066 bytes allocated
+==831396== 
+==831396== 6 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==831396==    at 0x4850858: malloc (vg_replace_malloc.c:447)
+==831396==    by 0x4001211: person_new (heap_example.c:21)
+==831396==    by 0x40012FA: main (heap_example.c:51)
+==831396== 
+==831396== LEAK SUMMARY:
+==831396==    definitely lost: 6 bytes in 1 blocks
+==831396==    indirectly lost: 0 bytes in 0 blocks
+==831396==      possibly lost: 0 bytes in 0 blocks
+==831396==    still reachable: 0 bytes in 0 blocks
+==831396==         suppressed: 0 bytes in 0 blocks
+==831396== 
+==831396== For lists of detected and suppressed errors, rerun with: -s
+==831396== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
