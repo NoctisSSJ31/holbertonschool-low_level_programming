@@ -23,8 +23,8 @@ valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --log-file=
 
 - **Claude** : pour m'aider à comprendre comment lire un rapport Valgrind et à organiser ce fichier.
 - **Gemini** : pour interpréter les rapports Valgrind.
-  - Prompt envoyé : Voici deux rapports Valgrind (aliasing_example et heap_example). Pour chaque problème signalé, donne : le type d'erreur, l'objet mémoire concerné (taille, ligne d'allocation) et la violation de durée de vie qui l'explique. Utilise la terminologie précise (use-after-free, fuite, etc.).
-  - Sa réponse brute est gardée sans modification dans :`analysis/ia_valgrind_raw.md`]
+- Prompt envoyé : Voici deux rapports Valgrind (aliasing_example et heap_example). Pour chaque problème signalé, donne : le type d'erreur, l'objet mémoire concerné (taille, ligne d'allocation) et la violation de durée de vie qui l'explique. Utilise la terminologie précise (use-after-free, fuite, etc.).
+- Sa réponse brute est gardée sans modification dans : `analysis/ia_valgrind_raw.md`
 
 Mes étapes :
 1. Lancer Valgrind sur les deux programmes et lire les rapports.
@@ -92,8 +92,6 @@ Sous Valgrind, `b[2]` affichait encore `22` après le `free`. Dans mon exécutio
 
 - Dans ma carte, `a` et `b` sont des variables de la **stack** (dans `main`). Le bloc de 5 entiers est sur le **heap**. Valgrind ne parle que du heap : toutes ses erreurs concernent des blocs de `malloc`.
 - Mon schéma de la tâche 0 (a et b qui visent le même bloc, puis le bloc libéré avec `b` dangling) correspond exactement aux lignes 38, 42, 44 et 45 de Valgrind.
-
-## 6. Un exemple où une IA s'est trompée
 
 ## 6. Un exemple où une IA s'est trompée
 
