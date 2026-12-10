@@ -1,0 +1,1 @@
+This project covers recursion in C, including base cases, call stack behavior, and recursive problem solving without loops.
